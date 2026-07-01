@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HM Medi Service – Wartung & Prüfung von Medizinprodukten</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #1a2e6e;
+      --teal:    #1da8a0;
+      --teal-dk: #158a84;
+      --white:   #ffffff;
+      --offwhite:#f4f8fb;
+      --gray:    #6b7a8d;
+      --light:   #e8f4f3;
+      --text:    #1c2b3a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6vw;
+      height: 72px;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(6px);
+      border-bottom: 2px solid var(--teal);
+      box-shadow: 0 2px 16px rgba(26,46,110,.08);
+    }
+    .nav-logo img { height: 48px; object-fit: contain; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 0.92rem;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--teal); }
+    .nav-cta {
+      background: var(--teal);
+      color: var(--white) !important;
+      padding: 8px 20px;
+      border-radius: 4px;
+      transition: background .2s !important;
+    }
+    .nav-cta:hover { background: var(--teal-dk) !important; color: var(--white) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      margin-top: 72px;
+      min-height: 90vh;
+      background: linear-gradient(135deg, var(--navy) 0%, #213a80 55%, #1a6e6a 100%);
+      display: flex; align-items: center;
+      padding: 80px 6vw 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231da8a0' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+    }
+    /* ECG line decoration */
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 120px;
+      background: url("data:image/svg+xml,%3Csvg viewBox='0 0 1440 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolyline points='0,80 200,80 280,80 310,20 330,110 350,30 370,80 600,80 640,80 680,80 720,80 760,80 800,80 850,80 860,40 880,100 900,50 920,80 1200,80 1440,80' stroke='%231da8a0' stroke-width='2.5' fill='none' opacity='0.35'/%3E%3C/svg%3E") no-repeat bottom;
+      background-size: cover;
+    }
+    .hero-inner {
+      position: relative; z-index: 1;
+      max-width: 680px;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      background: rgba(29,168,160,.25);
+      color: var(--teal);
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 3px;
+      margin-bottom: 24px;
+      border: 1px solid rgba(29,168,160,.4);
+    }
+    .hero h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: .02em;
+    }
+    .hero h1 span { color: var(--teal); }
+    .hero p {
+      color: rgba(255,255,255,.8);
+      font-size: 1.1rem;
+      margin-bottom: 36px;
+      max-width: 520px;
+    }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--teal);
+      color: var(--white);
+      padding: 14px 32px;
+      font-family: 'Barlow', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      border: none; cursor: pointer;
+      border-radius: 4px;
+      text-decoration: none;
+      letter-spacing: .04em;
+      transition: background .2s, transform .15s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--teal-dk); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      padding: 14px 32px;
+      font-family: 'Barlow', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      border: 2px solid rgba(255,255,255,.5);
+      cursor: pointer;
+      border-radius: 4px;
+      text-decoration: none;
+      letter-spacing: .04em;
+      transition: border-color .2s, background .2s;
+      display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,.08); }
+
+    /* ── STATS BAND ── */
+    .stats-band {
+      background: var(--navy);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-top: 3px solid var(--teal);
+    }
+    .stat {
+      padding: 28px 20px;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,.1);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--teal);
+      display: block;
+    }
+    .stat-label {
+      color: rgba(255,255,255,.65);
+      font-size: 0.82rem;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 80px 6vw; }
+    .section-tag {
+      display: inline-block;
+      color: var(--teal);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .section-tag::before { content: '─── '; }
+    h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 800;
+      color: var(--navy);
+      text-transform: uppercase;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    h2 span { color: var(--teal); }
+    .sub {
+      color: var(--gray);
+      font-size: 1.05rem;
+      max-width: 560px;
+      margin-bottom: 48px;
+    }
+
+    /* ── LEISTUNGEN ── */
+    #leistungen { background: var(--offwhite); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .service-card {
+      background: var(--white);
+      border-radius: 8px;
+      padding: 36px 28px;
+      border-top: 4px solid var(--teal);
+      box-shadow: 0 2px 18px rgba(26,46,110,.07);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .service-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(26,46,110,.13); }
+    .service-icon {
+      width: 56px; height: 56px;
+      background: var(--light);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+    }
+    .service-card h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      letter-spacing: .03em;
+    }
+    .service-card p { color: var(--gray); font-size: 0.95rem; line-height: 1.65; }
+
+    /* ── WARUM WIR ── */
+    #warum {
+      background: var(--white);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      padding: 80px 6vw;
+    }
+    .warum-visual {
+      background: linear-gradient(135deg, var(--navy), #1a6e6a);
+      border-radius: 12px;
+      padding: 48px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .warum-visual::before {
+      content: '+';
+      position: absolute;
+      right: -20px; bottom: -40px;
+      font-size: 18rem;
+      font-weight: 900;
+      color: rgba(29,168,160,.12);
+      line-height: 1;
+      font-family: 'Barlow Condensed', sans-serif;
+    }
+    .cert-badge {
+      background: rgba(29,168,160,.2);
+      border: 1px solid rgba(29,168,160,.5);
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .cert-badge:last-child { margin-bottom: 0; }
+    .cert-icon { font-size: 1.4rem; flex-shrink: 0; }
+    .cert-text strong { display: block; color: var(--white); font-size: 1rem; font-weight: 700; }
+    .cert-text span { color: rgba(255,255,255,.65); font-size: 0.85rem; }
+    .checklist { list-style: none; }
+    .checklist li {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(26,46,110,.08);
+      color: var(--text);
+      font-size: 0.97rem;
+    }
+    .checklist li:last-child { border-bottom: none; }
+    .check { color: var(--teal); font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+
+    /* ── PROZESS ── */
+    #prozess { background: var(--offwhite); }
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0;
+      position: relative;
+    }
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 36px; left: 10%; right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--teal), var(--navy));
+      z-index: 0;
+    }
+    .step {
+      text-align: center;
+      padding: 0 16px;
+      position: relative; z-index: 1;
+    }
+    .step-num {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: var(--navy);
+      border: 3px solid var(--teal);
+      color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin: 0 auto 20px;
+    }
+    .step h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .step p { color: var(--gray); font-size: 0.88rem; }
+
+    /* ── KONTAKT ── */
+    #kontakt {
+      background: var(--navy);
+      padding: 80px 6vw;
+    }
+    #kontakt h2 { color: var(--white); }
+    #kontakt .sub { color: rgba(255,255,255,.65); }
+    .kontakt-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form select {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 4px;
+      padding: 13px 16px;
+      color: var(--white);
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder { color: rgba(255,255,255,.4); }
+    .contact-form input:focus,
+    .contact-form textarea:focus { border-color: var(--teal); }
+    .contact-form textarea { min-height: 130px; resize: vertical; }
+    .contact-form select option { color: var(--text); background: var(--white); }
+    .contact-info { display: flex; flex-direction: column; gap: 24px; }
+    .info-item { display: flex; gap: 16px; align-items: flex-start; }
+    .info-icon {
+      width: 44px; height: 44px;
+      background: rgba(29,168,160,.2);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .info-item strong { display: block; color: var(--white); font-weight: 700; margin-bottom: 2px; }
+    .info-item span { color: rgba(255,255,255,.6); font-size: 0.92rem; }
+    .emergency-box {
+      background: rgba(29,168,160,.15);
+      border: 1px solid rgba(29,168,160,.4);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-top: 8px;
+    }
+    .emergency-box strong { color: var(--teal); display: block; margin-bottom: 6px; font-size: 1rem; }
+    .emergency-box p { color: rgba(255,255,255,.7); font-size: 0.9rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #111c3a;
+      padding: 32px 6vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    footer img { height: 36px; filter: brightness(0) invert(1); opacity: .7; }
+    footer p { color: rgba(255,255,255,.4); font-size: 0.82rem; }
+    footer nav { display: flex; gap: 20px; }
+    footer nav a { color: rgba(255,255,255,.4); font-size: 0.82rem; text-decoration: none; }
+    footer nav a:hover { color: var(--teal); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .stats-band { grid-template-columns: repeat(2, 1fr); }
+      #warum { grid-template-columns: 1fr; }
+      .kontakt-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .process-steps::before { display: none; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      .stats-band { grid-template-columns: 1fr 1fr; }
+      .hero { padding-top: 100px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav>
+  <a class="nav-logo" href="#"><img src="FIRMENLOGO.png" alt="HM Medi Service Logo" /></a>
+  <ul class="nav-links">
+    <li><a href="#leistungen">Leistungen</a></li>
+    <li><a href="#warum">Über uns</a></li>
+    <li><a href="#prozess">Ablauf</a></li>
+    <li><a href="#kontakt" class="nav-cta">Kontakt</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-inner">
+    <span class="hero-eyebrow">Medizintechnik-Service</span>
+    <h1>Sicherheit für<br /><span>Medizinprodukte</span><br />die Leben retten</h1>
+    <p>Professionelle Wartung, Instandhaltung und Prüfung von medizinischen Geräten sowie DGUV V3-Prüfungen — zuverlässig, normgerecht und termingenau.</p>
+    <div class="hero-btns">
+      <a href="#kontakt" class="btn-primary">Jetzt Anfrage stellen</a>
+      <a href="#leistungen" class="btn-outline">Unsere Leistungen</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS ── -->
+<div class="stats-band">
+  <div class="stat"><span class="stat-num">STK</span><span class="stat-label">Sicherheitstechnische Kontrolle</span></div>
+  <div class="stat"><span class="stat-num">DGUV V3</span><span class="stat-label">Elektr. Sicherheitsprüfungen</span></div>
+  <div class="stat"><span class="stat-num">Schnell</span><span class="stat-label">Kurze Reaktionszeit</span></div>
+  <div class="stat"><span class="stat-num">MPG</span><span class="stat-label">MPBetreibV konform</span></div>
+</div>
+
+<!-- ── LEISTUNGEN ── -->
+<section id="leistungen">
+  <span class="section-tag">Was wir tun</span>
+  <h2>Unsere <span>Leistungen</span></h2>
+  <div class="services-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+    <div class="service-card">
+      <div class="service-icon">🔧</div>
+      <h3>Wartung</h3>
+      <p>Regelmäßige, planmäßige Wartung Ihrer Medizinprodukte gemäß Herstellervorgaben und gesetzlichen Anforderungen — für dauerhaft sichere Funktion und maximale Gerätelebensdauer.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔍</div>
+      <h3>Sicherheitstechnische Kontrolle (STK)</h3>
+      <p>Im Mittelpunkt unserer Serviceleistungen stehen sicherheitstechnische Kontrollen (STK) an HF-chirurgischen Generatoren führender Hersteller. Hierzu zählen unter anderem die Systeme Valleylab FT10, ForceTriad, Force FX-8C, LigaSure LS10, RFG-2, RFG-3 sowie der HaloFlex-Generator.<br /><br />Ergänzend bieten wir sicherheitstechnische Kontrollen im Bereich des zerebralen Monitorings an, unter anderem für die Systeme INVOS™ 5100 und INVOS™ 7100.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">⚡</div>
+      <h3>DGUV V3 Prüfung</h3>
+      <p>Elektrische Sicherheitsprüfungen an medizinischen und ortsveränderlichen elektrischen Betriebsmitteln nach DGUV Vorschrift 3 (ehem. BGV A3) mit vollständiger Dokumentation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── WARUM WIR ── -->
+<section id="warum" style="background:var(--white); display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; padding:80px 6vw;">
+  <div>
+    <span class="section-tag">Warum HM Medi Service</span>
+    <h2>Ihr verlässlicher<br /><span>Partner</span> in der Medizintechnik</h2>
+    <p class="sub" style="margin-bottom:32px;">Wir verbinden technische Kompetenz mit höchsten Qualitätsstandards — für die Sicherheit Ihrer Patienten und die Compliance Ihrer Einrichtung.</p>
+    <ul class="checklist">
+      <li><span class="check">✔</span> Qualifizierte Medizintechniker mit langjähriger Erfahrung</li>
+      <li><span class="check">✔</span> Herstellerunabhängige Prüfungen aller Geräteklassen</li>
+      <li><span class="check">✔</span> Lückenlose, rechtssichere Dokumentation aller Leistungen</li>
+      <li><span class="check">✔</span> Kurze Reaktionszeiten — auch im Notfall</li>
+      <li><span class="check">✔</span> Feste Ansprechpartner für Ihre Einrichtung</li>
+      <li><span class="check">✔</span> Transparente Preisgestaltung ohne versteckte Kosten</li>
+    </ul>
+  </div>
+  <div class="warum-visual">
+    <div class="cert-badge">
+      <span class="cert-icon">⚕️</span>
+      <div class="cert-text">
+        <strong>MPBetreibV konform</strong>
+        <span>Medizinprodukte-Betreiberverordnung</span>
+      </div>
+    </div>
+    <div class="cert-badge">
+      <span class="cert-icon">⚡</span>
+      <div class="cert-text">
+        <strong>DGUV Vorschrift 3</strong>
+        <span>Elektrotechnische Sicherheitsprüfungen</span>
+      </div>
+    </div>
+    <div class="cert-badge">
+      <span class="cert-icon">🏥</span>
+      <div class="cert-text">
+        <strong>DIN EN 62353</strong>
+        <span>Wiederkehrende Prüfungen med. Geräte</span>
+      </div>
+    </div>
+    <div class="cert-badge">
+      <span class="cert-icon">📁</span>
+      <div class="cert-text">
+        <strong>Lückenlose Dokumentation</strong>
+        <span>Digitale Prüfprotokolle & Bestandspflege</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROZESS ── -->
+<section id="prozess">
+  <div style="text-align:center; margin-bottom:56px;">
+    <span class="section-tag">So arbeiten wir</span>
+    <h2 style="margin-bottom:12px;">Unser <span>Ablauf</span></h2>
+    <p class="sub" style="margin:0 auto; text-align:center;">Strukturiert, transparent und auf Ihre Bedürfnisse abgestimmt.</p>
+  </div>
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h4>Anfrage</h4>
+      <p>Kontaktieren Sie uns — telefonisch oder per E-Mail. Wir melden uns innerhalb von 24 Stunden.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h4>Bestandsaufnahme</h4>
+      <p>Wir erfassen Ihren Gerätebestand und erstellen Ihnen ein individuelles Angebot.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h4>Durchführung</h4>
+      <p>Nach Ihrer Freigabe terminieren wir die Prüfungen und führen diese fachgerecht durch.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h4>Dokumentation</h4>
+      <p>Sie erhalten vollständige, rechtssichere Prüfprotokolle und Wartungsberichte für Ihre Unterlagen.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── KONTAKT ── -->
+<section id="kontakt">
+  <span class="section-tag" style="color:var(--teal);">Kontakt aufnehmen</span>
+  <h2>Jetzt <span>Anfrage</span> stellen</h2>
+  <p class="sub">Schreiben Sie uns oder rufen Sie direkt an — wir freuen uns auf Ihre Anfrage.</p>
+  <div class="kontakt-grid" style="grid-template-columns:1fr;">
+    <div class="contact-info" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:24px;">
+      <div class="info-item">
+        <div class="info-icon">📍</div>
+        <div>
+          <strong>Standort</strong>
+          <span>Luzerner Weg 64, 51063 Köln, Deutschland</span>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📞</div>
+        <div>
+          <strong>Telefon</strong>
+          <span>0151 45303971 · 0176 41114117</span>
+            
+
+
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">✉️</div>
+        <div>
+          <strong>E-Mail</strong>
+          <span>hm.mediservice@yahoo.com</span>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">🕐</div>
+        <div>
+          <strong>Erreichbarkeit</strong>
+          <span>Mo – Fr: 08:00 – 17:00 Uhr</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <img src="FIRMENLOGO.png" alt="HM Medi Service" />
+  <p>© 2025 HM Medi Service · Luzerner Weg 64, 51063 Köln · Wartung · Instandhaltung · DGUV V3 · Prüfung von Medizinprodukten</p>
+  <nav>
+    <a href="#">Impressum</a>
+    <a href="#">Datenschutz</a>
+  </nav>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type="submit"]');
+    btn.textContent = '✓ Anfrage gesendet!';
+    btn.style.background = '#158a84';
+    setTimeout(() => {
+      btn.textContent = 'Anfrage absenden →';
+      btn.style.background = '';
+      e.target.reset();
+    }, 3000);
+  }
+
+  // Smooth scroll for all anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+
+  // Fade-in on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(el => { if (el.isIntersecting) { el.target.style.opacity = 1; el.target.style.transform = 'translateY(0)'; } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.service-card, .step, .cert-badge').forEach(el => {
+    el.style.cssText += 'opacity:0; transform:translateY(20px); transition: opacity .5s ease, transform .5s ease, box-shadow .2s, border-color .2s;';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
